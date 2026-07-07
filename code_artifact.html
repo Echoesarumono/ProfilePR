@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์ส่วนตัว - Personal Profile</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- แถบนำทาง (Navigation Bar) -->
+    <nav class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-primary-500 animate-pulse"></span>
+                    <span id="nav-brand" class="font-bold text-lg tracking-wide text-slate-900 dark:text-white">MyProfile</span>
+                </div>
+                
+                <!-- เมนูเดสก์ท็อป -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="hover:text-primary-500 transition-colors font-medium">เกี่ยวกับฉัน</a>
+                    <a href="#skills" class="hover:text-primary-500 transition-colors font-medium">ทักษะ</a>
+                    <a href="#experience" class="hover:text-primary-500 transition-colors font-medium">ประสบการณ์</a>
+                    <a href="#contact" class="hover:text-primary-500 transition-colors font-medium">ติดต่อ</a>
+                </div>
+
+                <!-- ปุ่มเปลี่ยนโหมด และปุ่มแก้ไขข้อมูล -->
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:scale-105 transition-transform" aria-label="Toggle Dark Mode">
+                        <!-- ไอคอนดวงอาทิตย์ (จะแสดงในโหมดมืด) -->
+                        <svg id="theme-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                        <!-- ไอคอนดวงจันทร์ (จะแสดงในโหมดสว่าง) -->
+                        <svg id="theme-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                    <button onclick="openEditModal()" class="px-4 py-2 text-xs md:text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-md hover:shadow-primary-500/20 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        <span>แก้ไขโปรไฟล์</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ส่วนฮีโร่ (Hero Section) และประวัติ -->
+    <header id="about" class="relative overflow-hidden py-16 md:py-24 transition-colors duration-300">
+        <!-- ตกแต่งพื้นหลังสไตล์โมเดิร์น -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary-200/40 dark:bg-primary-900/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-200/30 dark:bg-sky-900/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- กรอบรูปโปรไฟล์ -->
+            <div class="relative inline-block mb-8">
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary-500 to-sky-400 rounded-full blur-md opacity-75 animate-pulse"></div>
+                <div class="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl bg-slate-200 dark:bg-slate-700">
+                    <!-- รูปโปรไฟล์ SVG ที่สามารถเปลี่ยนเป็น URL ได้อย่างสวยงาม -->
+                    <svg id="profile-avatar" class="w-full h-full text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd" />
+                    </svg>
+                    <img id="profile-img" src="" alt="Profile Image" class="w-full h-full object-cover hidden" onerror="this.classList.add('hidden'); document.getElementById('profile-avatar').classList.remove('hidden');">
+                </div>
+                <!-- ปุ่มลอยชี้สถานะ -->
+                <span class="absolute bottom-2 right-2 flex h-5 w-5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-5 w-5 bg-green-500 border-2 border-white dark:border-slate-800"></span>
+                </span>
+            </div>
+
+            <!-- ข้อมูลชื่อและบทบาท -->
+            <h1 id="profile-name" class="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-3">
+                สมชาย ใจดี
+            </h1>
+            <p id="profile-title" class="text-lg md:text-xl font-medium text-primary-500 dark:text-primary-200 mb-6 max-w-lg mx-auto">
+                Full-Stack Developer & UI/UX Enthusiast
+            </p>
+
+            <!-- คำโปรยประวัติย่อ -->
+            <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur border border-slate-200 dark:border-slate-700/50 rounded-2xl p-6 md:p-8 shadow-sm max-w-2xl mx-auto mb-8 text-left">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-slate-900 dark:text-white">
+                    <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    ประวัติส่วนตัวโดยย่อ
+                </h3>
+                <p id="profile-bio" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
+                    สวัสดีครับ! ผมเป็นนักพัฒนาเว็บไซต์ผู้หลงใหลในการสร้างสรรค์ประสบการณ์ดิจิทัลที่ใช้งานง่าย สวยงาม และเปี่ยมไปด้วยประสิทธิภาพ มีประสบการณ์ในการเขียนโค้ดและพัฒนาแอปพลิเคชันรูปแบบต่าง ๆ สนใจเรียนรู้เทคโนโลยีใหม่ ๆ ตลอดเวลา และพร้อมที่จะนำความคิดสร้างสรรค์มาเปลี่ยนเป็นโค้ดที่ตอบโจทย์ผู้ใช้งานจริง
+                </p>
+            </div>
+
+            <!-- ลิงก์โซเชียลมีเดีย -->
+            <div class="flex justify-center gap-4">
+                <a id="social-github" href="#" target="_blank" class="p-3 bg-white dark:bg-slate-800 rounded-full shadow-md hover:text-primary-500 hover:scale-110 transition-all text-slate-600 dark:text-slate-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a id="social-linkedin" href="#" target="_blank" class="p-3 bg-white dark:bg-slate-800 rounded-full shadow-md hover:text-primary-500 hover:scale-110 transition-all text-slate-600 dark:text-slate-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg>
+                </a>
+                <a id="social-facebook" href="#" target="_blank" class="p-3 bg-white dark:bg-slate-800 rounded-full shadow-md hover:text-primary-500 hover:scale-110 transition-all text-slate-600 dark:text-slate-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ส่วนทักษะความสามารถ (Skills Section) -->
+    <section id="skills" class="py-16 bg-white dark:bg-slate-800/40 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">ทักษะและความสามารถ</h2>
+                <div class="w-12 h-1 bg-primary-500 mx-auto rounded"></div>
+            </div>
+
+            <!-- กริดทักษะหลัก -->
+            <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- ทักษะจะถูก Render ผ่าน JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนประวัติการทำงาน/การศึกษา (Experience Section) -->
+    <section id="experience" class="py-16 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">ประวัติและประสบการณ์</h2>
+                <div class="w-12 h-1 bg-primary-500 mx-auto rounded"></div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative border-l border-slate-200 dark:border-slate-700 ml-4 md:ml-6 space-y-8">
+                <!-- รายการ 1 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-2.5 top-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-primary-500 ring-4 ring-slate-50 dark:ring-slate-900">
+                        <span class="w-2.5 h-2.5 bg-white rounded-full"></span>
+                    </span>
+                    <time class="text-xs font-semibold text-primary-500 uppercase tracking-wider">พ.ศ. 2565 - ปัจจุบัน</time>
+                    <h3 id="exp1-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1">Senior Web Developer</h3>
+                    <h4 id="exp1-subtitle" class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">บริษัท เทคโนโลยีจำกัด (มหาชน)</h4>
+                    <p id="exp1-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        ดูแลการพัฒนาและออกแบบระบบ Front-end ของแพลตฟอร์มหลัก ทำงานร่วมกับทีมเพื่อปรับปรุงโครงสร้างของแอปพลิเคชันให้เร็วขึ้น 40% และให้รองรับผู้ใช้งานพร้อมกันได้หลายแสนคน
+                    </p>
+                </div>
+
+                <!-- รายการ 2 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-2.5 top-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-900">
+                        <span class="w-2.5 h-2.5 bg-white rounded-full"></span>
+                    </span>
+                    <time class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">พ.ศ. 2562 - 2565</time>
+                    <h3 id="exp2-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1">Junior Software Engineer</h3>
+                    <h4 id="exp2-subtitle" class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">บริษัท ดิจิทัล โซลูชั่นส์</h4>
+                    <p id="exp2-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        พัฒนาเว็บไซต์และแอปพลิเคชันด้วย React และ Node.js แก้ไขข้อผิดพลาดและดูแลรักษาระบบร่วมกับลูกค้าภายนอกอย่างใกล้ชิด
+                    </p>
+                </div>
+
+                <!-- รายการ 3 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-2.5 top-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-900">
+                        <span class="w-2.5 h-2.5 bg-white rounded-full"></span>
+                    </span>
+                    <time class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">พ.ศ. 2558 - 2562</time>
+                    <h3 id="exp3-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1">ปริญญาตรี วิทยาการคอมพิวเตอร์</h3>
+                    <h4 id="exp3-subtitle" class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">มหาวิทยาลัยเทคโนโลยีชั้นนำ</h4>
+                    <p id="exp3-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        สำเร็จการศึกษาด้วยเกียรตินิยมอันดับหนึ่ง ทำโครงงานจบเกี่ยวกับการจำแนกกลุ่มภาพด้วยปัญญาประดิษฐ์ (AI) และเข้าร่วมประกวดโครงงานนวัตกรรมระดับประเทศ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนติดต่อ (Contact Section) -->
+    <section id="contact" class="py-16 bg-white dark:bg-slate-800/40 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">ติดต่อฉัน</h2>
+                <div class="w-12 h-1 bg-primary-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                <!-- ข้อมูลติดต่อทางซ้าย -->
+                <div class="md:col-span-2 space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">ข้อมูลการติดต่อ</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        ยินดีต้อนรับสำหรับโอกาสการร่วมงาน ปรึกษาโปรเจกต์ หรือเพียงแค่ต้องการทักทาย คุณสามารถกรอกแบบฟอร์มหรือติดต่อตรงผ่านอีเมลและเบอร์โทรได้ทันทีครับ
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-primary-50 dark:bg-slate-800 rounded-lg text-primary-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-400 font-bold uppercase">อีเมล</h4>
+                                <p id="contact-email" class="text-sm font-semibold text-slate-700 dark:text-slate-200">somchai.j@example.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-primary-50 dark:bg-slate-800 rounded-lg text-primary-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-400 font-bold uppercase">เบอร์โทรศัพท์</h4>
+                                <p id="contact-phone" class="text-sm font-semibold text-slate-700 dark:text-slate-200">089-123-4567</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-primary-50 dark:bg-slate-800 rounded-lg text-primary-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-400 font-bold uppercase">ที่อยู่ปัจจุบัน</h4>
+                                <p id="contact-address" class="text-sm font-semibold text-slate-700 dark:text-slate-200">กรุงเทพมหานคร, ประเทศไทย</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฟอร์มส่งข้อความทางขวา -->
+                <div class="md:col-span-3 bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="form-name" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">ชื่อของคุณ</label>
+                            <input type="text" id="form-name" required class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="ชื่อ นามสกุล">
+                        </div>
+                        <div>
+                            <label for="form-email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">อีเมลติดต่อ</label>
+                            <input type="email" id="form-email" required class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="yourmail@example.com">
+                        </div>
+                        <div>
+                            <label for="form-message" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">ข้อความถึงฉัน</label>
+                            <textarea id="form-message" required rows="4" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none" placeholder="เขียนรายละเอียดข้อความที่ต้องการส่ง..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg shadow-md hover:shadow-primary-500/10 transition-all">
+                            ส่งข้อความ
+                        </button>
+                    </form>
+
+                    <!-- กล่องข้อความตอบกลับความสำเร็จแบบ Custom (แทนการใช้ alert) -->
+                    <div id="form-success-banner" class="hidden mt-4 p-4 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-start gap-3">
+                        <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <p class="font-bold text-sm">ส่งข้อความเรียบร้อยแล้ว!</p>
+                            <p class="text-xs mt-0.5">ขอบคุณสำหรับข้อความ ผมจะติดต่อกลับหาคุณผ่านอีเมลโดยเร็วที่สุดครับ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บ (Footer) -->
+    <footer class="mt-auto py-8 bg-slate-100 dark:bg-slate-950 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4">
+            <p id="footer-text">© 2569 สมชาย ใจดี. สงวนลิขสิทธิ์ทั้งหมด</p>
+            <p class="mt-1 text-slate-400/80">ออกแบบและสร้างด้วยความพิถีพิถันโดยใช้ Tailwind CSS & HTML</p>
+        </div>
+    </footer>
+
+    <!-- โหมดหน้าต่างแก้ไขข้อมูลส่วนตัว (Modal สำหรับ Interactive Editing) -->
+    <div id="edit-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <!-- ฉากกั้นหลังสีโปร่งแสง -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeEditModal()"></div>
+        
+        <!-- กล่องโมดัลเนื้อหา -->
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white dark:bg-slate-950 rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 transition-colors duration-300">
+                <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-100 dark:border-slate-800">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        ปรับแต่งโปรไฟล์ของคุณ
+                    </h3>
+                    <button onclick="closeEditModal()" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <form onsubmit="saveProfileData(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit-name" class="block text-xs font-bold text-slate-400 uppercase mb-1">ชื่อ-นามสกุล</label>
+                            <input type="text" id="edit-name" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label for="edit-title" class="block text-xs font-bold text-slate-400 uppercase mb-1">ตำแหน่งงาน / บทบาท</label>
+                            <input type="text" id="edit-title" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="edit-img-url" class="block text-xs font-bold text-slate-400 uppercase mb-1">ลิงก์ URL รูปภาพโปรไฟล์ (หากมี)</label>
+                        <input type="url" id="edit-img-url" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="https://example.com/avatar.jpg">
+                    </div>
+
+                    <div>
+                        <label for="edit-bio" class="block text-xs font-bold text-slate-400 uppercase mb-1">ประวัติส่วนตัวโดยย่อ</label>
+                        <textarea id="edit-bio" rows="3" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="edit-email" class="block text-xs font-bold text-slate-400 uppercase mb-1">อีเมลติดต่อ</label>
+                            <input type="email" id="edit-email" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label for="edit-phone" class="block text-xs font-bold text-slate-400 uppercase mb-1">เบอร์โทร</label>
+                            <input type="text" id="edit-phone" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label for="edit-address" class="block text-xs font-bold text-slate-400 uppercase mb-1">ที่อยู่ย่อ</label>
+                            <input type="text" id="edit-address" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div>
+                            <label for="edit-github" class="block text-xs font-bold text-slate-400 uppercase mb-1">GitHub (URL)</label>
+                            <input type="url" id="edit-github" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label for="edit-linkedin" class="block text-xs font-bold text-slate-400 uppercase mb-1">LinkedIn (URL)</label>
+                            <input type="url" id="edit-linkedin" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label for="edit-facebook" class="block text-xs font-bold text-slate-400 uppercase mb-1">Facebook (URL)</label>
+                            <input type="url" id="edit-facebook" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <button type="button" onclick="closeEditModal()" class="px-4 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                            ยกเลิก
+                        </button>
+                        <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-md">
+                            บันทึกข้อมูล
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- โค้ดควบคุมฝั่งไคลเอนต์ (JavaScript) -->
+    <script>
+        // ข้อมูลหลักของแอปพลิเคชัน (State)
+        let profileState = {
+            name: "สมชาย ใจดี",
+            title: "Full-Stack Developer & UI/UX Enthusiast",
+            bio: "สวัสดีครับ! ผมเป็นนักพัฒนาเว็บไซต์ผู้หลงใหลในการสร้างสรรค์ประสบการณ์ดิจิทัลที่ใช้งานง่าย สวยงาม และเปี่ยมไปด้วยประสิทธิภาพ มีประสบการณ์ในการเขียนโค้ดและพัฒนาแอปพลิเคชันรูปแบบต่าง ๆ สนใจเรียนรู้เทคโนโลยีใหม่ ๆ ตลอดเวลา และพร้อมที่จะนำความคิดสร้างสรรค์มาเปลี่ยนเป็นโค้ดที่ตอบโจทย์ผู้ใช้งานจริง",
+            imgUrl: "",
+            email: "somchai.j@example.com",
+            phone: "089-123-4567",
+            address: "กรุงเทพมหานคร, ประเทศไทย",
+            socials: {
+                github: "https://github.com",
+                linkedin: "https://linkedin.com",
+                facebook: "https://facebook.com"
+            },
+            skills: [
+                { name: "HTML & CSS / Tailwind CSS", level: 95 },
+                { name: "JavaScript / TypeScript", level: 90 },
+                { name: "React.js & Next.js", level: 85 },
+                { name: "Node.js & Express.js", level: 80 },
+                { name: "SQL & NoSQL Databases", level: 75 },
+                { name: "Git & GitHub Version Control", level: 90 }
+            ]
+        };
+
+        // เริ่มต้นการเรนเดอร์หน้าเว็บ
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderProfile();
+            renderSkills();
+        });
+
+        // ------------------ ระบบธีม มืด/สว่าง ------------------
+        function initTheme() {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('theme-sun');
+            const moonIcon = document.getElementById('theme-moon');
+
+            // ตรวจสอบค่าธีมเดิมจาก system preferences
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (prefersDark) {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                if (isDark) {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            });
+        }
+
+        // ------------------ เรนเดอร์ข้อมูลโปรไฟล์ ------------------
+        function renderProfile() {
+            document.getElementById('profile-name').textContent = profileState.name;
+            document.getElementById('nav-brand').textContent = profileState.name;
+            document.getElementById('profile-title').textContent = profileState.title;
+            document.getElementById('profile-bio').textContent = profileState.bio;
+            
+            // ข้อมูลการติดต่อ
+            document.getElementById('contact-email').textContent = profileState.email;
+            document.getElementById('contact-phone').textContent = profileState.phone;
+            document.getElementById('contact-address').textContent = profileState.address;
+            
+            // ลิงก์สังคมออนไลน์
+            document.getElementById('social-github').href = profileState.socials.github || '#';
+            document.getElementById('social-linkedin').href = profileState.socials.linkedin || '#';
+            document.getElementById('social-facebook').href = profileState.socials.facebook || '#';
+            
+            // ลิขสิทธิ์ที่ส่วนท้ายเว็บ
+            document.getElementById('footer-text').textContent = `© 2569 ${profileState.name}. สงวนลิขสิทธิ์ทั้งหมด`;
+
+            // จัดการรูปภาพโปรไฟล์
+            const imgElement = document.getElementById('profile-img');
+            const svgAvatar = document.getElementById('profile-avatar');
+            if (profileState.imgUrl && profileState.imgUrl.trim() !== "") {
+                imgElement.src = profileState.imgUrl;
+                imgElement.classList.remove('hidden');
+                svgAvatar.classList.add('hidden');
+            } else {
+                imgElement.classList.add('hidden');
+                svgAvatar.classList.remove('hidden');
+            }
+        }
+
+        // ------------------ เรนเดอร์ส่วนทักษะความสามารถ ------------------
+        function renderSkills() {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = '';
+
+            profileState.skills.forEach(skill => {
+                const skillElement = document.createElement('div');
+                skillElement.className = "bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-shadow";
+                skillElement.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-sm text-slate-800 dark:text-slate-200">${skill.name}</span>
+                        <span class="text-xs font-bold text-primary-500">${skill.level}%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary-500 to-sky-400 h-full rounded-full transition-all duration-1000" style="width: ${skill.level}%"></div>
+                    </div>
+                `;
+                container.appendChild(skillElement);
+            });
+        }
+
+        // ------------------ เปิด-ปิดหน้าต่าง Modal แก้ไขข้อมูล ------------------
+        function openEditModal() {
+            document.getElementById('edit-name').value = profileState.name;
+            document.getElementById('edit-title').value = profileState.title;
+            document.getElementById('edit-bio').value = profileState.bio;
+            document.getElementById('edit-img-url').value = profileState.imgUrl;
+            document.getElementById('edit-email').value = profileState.email;
+            document.getElementById('edit-phone').value = profileState.phone;
+            document.getElementById('edit-address').value = profileState.address;
+            document.getElementById('edit-github').value = profileState.socials.github;
+            document.getElementById('edit-linkedin').value = profileState.socials.linkedin;
+            document.getElementById('edit-facebook').value = profileState.socials.facebook;
+
+            document.getElementById('edit-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // ป้องกันเลื่อนหน้าเว็บหลักหลังโมดัลเปิด
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // ------------------ บันทึกข้อมูลโปรไฟล์ใหม่ ------------------
+        function saveProfileData(event) {
+            event.preventDefault();
+
+            profileState.name = document.getElementById('edit-name').value;
+            profileState.title = document.getElementById('edit-title').value;
+            profileState.bio = document.getElementById('edit-bio').value;
+            profileState.imgUrl = document.getElementById('edit-img-url').value;
+            profileState.email = document.getElementById('edit-email').value;
+            profileState.phone = document.getElementById('edit-phone').value;
+            profileState.address = document.getElementById('edit-address').value;
+            profileState.socials.github = document.getElementById('edit-github').value;
+            profileState.socials.linkedin = document.getElementById('edit-linkedin').value;
+            profileState.socials.facebook = document.getElementById('edit-facebook').value;
+
+            // อัปเดตการแสดงผลหน้าเว็บ
+            renderProfile();
+            closeEditModal();
+        }
+
+        // ------------------ ส่งฟอร์มส่งข้อมูล (ติดต่อ) ------------------
+        function handleContactSubmit(event) {
+            event.preventDefault();
+
+            // นำข้อมูลผู้ส่งมาเก็บเป็น Mock Up และจำลองส่งข้อมูลสำเร็จ
+            const senderName = document.getElementById('form-name').value;
+            const senderEmail = document.getElementById('form-email').value;
+            const senderMsg = document.getElementById('form-message').value;
+
+            // แสดงหน้าจอสำเร็จใต้ฟอร์ม
+            const successBanner = document.getElementById('form-success-banner');
+            successBanner.classList.remove('hidden');
+
+            // ล้างฟอร์ม
+            document.getElementById('contact-form').reset();
+
+            // ปิดแบนเนอร์แจ้งเตือนอัตโนมัติภายใน 6 วินาที
+            setTimeout(() => {
+                successBanner.classList.add('opacity-0');
+                setTimeout(() => {
+                    successBanner.classList.add('hidden');
+                    successBanner.classList.remove('opacity-0');
+                }, 500);
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
